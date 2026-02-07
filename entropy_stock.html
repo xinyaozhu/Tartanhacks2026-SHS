@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENTROPY+ – Check Availability</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-store="entropy">
+  <header class="topbar">
+    <a href="mainPage.html" class="brand nav-link">Home</a>
+    <button class="btn btn-secondary" id="topSignOutBtn">Sign out</button>
+    <nav class="nav">
+      <a href="how-to-use.html" class="nav-link">How to Use</a>
+      <span class="nav-sep">|</span>
+      <a href="recipes.html" class="nav-link">Recipes</a>
+      <span class="nav-sep">|</span>
+      <a href="request.html" class="nav-link">Request</a>
+      <span class="nav-sep">|</span>
+      <a href="scotty-game.html" class="nav-link">Scotty Challenge</a>
+    </nav>
+  </header>
+
+  <main class="wrap wrap--stock page">
+    <h1 class="page-title">ENTROPY+ – Check Availability</h1>
+
+    <section class="card" id="stockCard">
+      <h2 class="subtitle">Products in stock</h2>
+      <p class="muted small">Filter the list below to find an item. Prices are shown in parentheses. Enter a budget to see only items within your budget.</p>
+      <div class="row stock-filters-row">
+        <input id="stockFilterInput" class="input" type="text" placeholder="e.g. milk, bread..." aria-label="Filter products" />
+        <input id="stockBudgetInput" class="input" type="number" min="0" step="0.01" placeholder="Budget (e.g. 10)" aria-label="Budget in dollars" />
+      </div>
+      <div id="stockProductList" class="store-search-results"></div>
+    </section>
+    <a href="mainPage.html" class="btn">Back to Home</a>
+  </main>
+
+  <script type="module" src="stock.js"></script>
+</body>
+</html>

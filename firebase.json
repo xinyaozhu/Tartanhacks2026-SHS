@@ -1,0 +1,23 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "*.md",
+      "*.ai",
+      "*.mov",
+      "*.mp4",
+      "*.webm",
+      "firebase-debug.log",
+      "firebase-debug.*.log",
+      "Entropy - *",
+      "Scotty's Market - *",
+      "Screen Recording*"
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipes – Dietary restrictions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="btn btn-secondary" id="recipeSignOutBtn">Sign out</button>
+  </div>
+  <nav class="nav">
+    <a href="mainPage.html" class="nav-link">CMU Inventory Checker</a>
+    <span class="nav-sep">|</span>
+    <a href="how-to-use.html" class="nav-link">How to use</a>
+    <span class="nav-sep">|</span>
+    <a href="request.html" class="nav-link">Request</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="card card--recipes">
+    <div class="recipe-header">
+      <h1 class="title">Dietary restrictions</h1>
+      <p class="recipe-dietary-context muted" id="recipeDietaryContext"></p>
+
+      <input type="hidden" id="recipeSearch" />
+      <input type="checkbox" id="recipeHealthy" style="display:none" aria-hidden="true" />
+
+      <div class="recipe-filters">
+        <div class="recipe-dietary">
+          <p class="recipe-filter-label">Dietary restrictions</p>
+          <label class="recipe-dietary-item recipe-dietary-none">
+            <input type="checkbox" id="recipeDietaryNone" name="dietary-none" value="none" checked /> None
+          </label>
+
+          <p class="muted recipe-dietary-hint">If you check any allergy or intolerance, recipe search will exclude any meal that contains those ingredients (e.g. Dairy → no milk, butter, cheese).</p>
+          <fieldset class="recipe-dietary-group">
+            <legend class="recipe-dietary-legend">Allergies</legend>
+            <label class="recipe-dietary-item"><input type="checkbox" name="allergy" value="peanut" /> Peanut</label>
+            <label class="recipe-dietary-item"><input type="checkbox" name="allergy" value="tree-nut" /> Tree nut</label>
+            <label class="recipe-dietary-item"><input type="checkbox" name="allergy" value="shellfish" /> Shellfish</label>
+            <label class="recipe-dietary-item"><input type="checkbox" name="allergy" value="egg" /> Egg</label>
+            <label class="recipe-dietary-item"><input type="checkbox" name="allergy" value="soy" /> Soy</label>
+            <label class="recipe-dietary-item"><input type="checkbox" name="allergy" value="dairy" /> Dairy</label>
+            <label class="recipe-dietary-item"><input type="checkbox" name="allergy" value="wheat" /> Wheat</label>
+          </fieldset>
+
+          <fieldset class="recipe-dietary-group">
+            <legend class="recipe-dietary-legend">Intolerances</legend>
+            <label class="recipe-dietary-item"><input type="checkbox" name="intolerance" value="lactose" /> Lactose (dairy)</label>
+            <label class="recipe-dietary-item"><input type="checkbox" name="intolerance" value="gluten" /> Gluten (celiac disease/sensitivity)</label>
+          </fieldset>
+
+          <fieldset class="recipe-dietary-group">
+            <legend class="recipe-dietary-legend">Lifestyle / Ethical</legend>
+            <label class="recipe-dietary-item"><input type="checkbox" name="diet" value="vegan" /> Vegan: No animal products (meat, dairy, eggs, honey)</label>
+            <label class="recipe-dietary-item"><input type="checkbox" name="diet" value="vegetarian" /> Vegetarian: No meat, poultry, fish; may include dairy/eggs (lacto-ovo)</label>
+            <label class="recipe-dietary-item"><input type="checkbox" name="diet" value="keto" /> Keto/Low-Carb: Very low carb, high fat</label>
+            <label class="recipe-dietary-item"><input type="checkbox" name="diet" value="paleo" /> Paleo: Focus on whole foods, avoids grains, processed foods, dairy</label>
+          </fieldset>
+
+          <fieldset class="recipe-dietary-group">
+            <legend class="recipe-dietary-legend">Religious</legend>
+            <label class="recipe-dietary-item"><input type="checkbox" name="diet" value="halal" /> Halal (Islam)</label>
+            <label class="recipe-dietary-item"><input type="checkbox" name="diet" value="kosher" /> Kosher (Judaism)</label>
+          </fieldset>
+        </div>
+
+        <div class="recipe-submit-wrap">
+          <a href="recipes.html" id="recipeDoneBtn" class="btn recipe-submit-btn recipe-done-link">Done</a>
+          <p id="recipeDietarySaveMsg" class="recipe-dietary-msg muted" style="margin-top:10px;display:none;"></p>
+        </div>
+      </div>
+    </div>
+    <div id="recipeList" class="recipe-list"></div>
+  </section>
+</main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js";
+  import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyD-P8bDw7mLE5X8Id3wTim-snWHF47hrPk",
+    authDomain: "tartanhacks-5c189.firebaseapp.com",
+    projectId: "tartanhacks-5c189",
+    storageBucket: "tartanhacks-5c189.firebasestorage.app",
+    messagingSenderId: "122423088485",
+    appId: "1:122423088485:web:d5de857b58d995dafa7d8c",
+    measurementId: "G-JT5DQ6NVXP"
+  };
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const signOutBtn = document.getElementById("recipeSignOutBtn");
+  if (signOutBtn) {
+    signOutBtn.addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+        window.location.href = "index.html";
+      } catch (e) {
+        console.warn("Sign out error:", e);
+      }
+    });
+  }
+</script>
+<script>
+  (function initFromSessionStorage() {
+    var q = '';
+    var healthy = false;
+    try {
+      q = sessionStorage.getItem('recipeSearchQuery') || '';
+      healthy = sessionStorage.getItem('recipeHealthy') === 'true';
+    } catch (e) {}
+    var searchEl = document.getElementById('recipeSearch');
+    var healthyEl = document.getElementById('recipeHealthy');
+    if (searchEl) searchEl.value = q;
+    if (healthyEl) healthyEl.checked = healthy;
+    var contextEl = document.getElementById('recipeDietaryContext');
+    if (contextEl) {
+      if (q) contextEl.textContent = 'Search: "' + (q.replace(/</g, '&lt;')) + '"' + (healthy ? ' (healthy)' : '') + '. Choose filters and click Done to save and return to Recipes.';
+      else contextEl.textContent = 'Go back to Recipes to enter a search, then open Dietary restrictions again.';
+    }
+    // Restore allergy / intolerance / diet checkboxes from sessionStorage
+    try {
+      var noneVal = sessionStorage.getItem('recipeDietaryNone');
+      var allergiesStr = sessionStorage.getItem('recipeDietaryAllergies') || '';
+      var intolerancesStr = sessionStorage.getItem('recipeDietaryIntolerances') || '';
+      var dietVal = sessionStorage.getItem('recipeDietaryDiet') || '';
+      var noneCb = document.getElementById('recipeDietaryNone');
+      if (noneCb) {
+        noneCb.checked = (noneVal !== 'false');
+      }
+      var allergyVals = allergiesStr.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+      document.querySelectorAll('input[name="allergy"]').forEach(function (cb) {
+        cb.checked = allergyVals.indexOf(cb.value) !== -1;
+      });
+      var intoleranceVals = intolerancesStr.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+      document.querySelectorAll('input[name="intolerance"]').forEach(function (cb) {
+        cb.checked = intoleranceVals.indexOf(cb.value) !== -1;
+      });
+      document.querySelectorAll('input[name="diet"]').forEach(function (cb) {
+        cb.checked = (cb.value === dietVal);
+      });
+      if (allergyVals.length || intoleranceVals.length || dietVal) {
+        if (noneCb) noneCb.checked = false;
+      }
+    } catch (e) {}
+  })();
+  // Done: save dietary state before going to recipes page
+  function saveDietaryState() {
+    try {
+      var allergies = [];
+      document.querySelectorAll('input[name="allergy"]:checked').forEach(function (cb) { if (cb.value) allergies.push(cb.value); });
+      var intolerances = [];
+      document.querySelectorAll('input[name="intolerance"]:checked').forEach(function (cb) { if (cb.value) intolerances.push(cb.value); });
+      var dietEl = document.querySelector('input[name="diet"]:checked');
+      var hasRestrictions = allergies.length > 0 || intolerances.length > 0 || (dietEl && dietEl.value);
+      sessionStorage.setItem('recipeDietaryNone', hasRestrictions ? 'false' : 'true');
+      sessionStorage.setItem('recipeDietaryAllergies', allergies.join(','));
+      sessionStorage.setItem('recipeDietaryIntolerances', intolerances.join(','));
+      sessionStorage.setItem('recipeDietaryDiet', dietEl ? dietEl.value : '');
+    } catch (e) {}
+  }
+  function saveDietaryToSessionStorage() {
+    saveDietaryState();
+  }
+</script>
+<script type="module" src="dietary-user.js"></script>
+<script src="recipes.js"></script>
+</body>
+</html>

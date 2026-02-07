@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Checker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brandText">Inventory Checker</div>
+
+    <!-- Sign out button in top-left -->
+    <button class="btn btn-secondary hidden" id="topSignOutBtn">
+      Sign out
+    </button>
+
+    <nav class="nav">
+      <a href="index.html" class="nav-link" id="navSignIn">Sign in</a>
+      <span class="nav-sep">|</span>
+      <a href="recipes.html" class="nav-link">Recipes</a>
+      <span class="nav-sep">|</span>
+      <a href="scotty-game.html" class="nav-link">Scotty Challenge</a>
+    </nav>
+  </header>
+
+
+  <main class="wrap wrap--main">
+    <div class="wrap-top">
+      <img src="images/tartanHacks_logo-02.png" alt="TartanHacks" class="page-logo" />
+      <h1 class="page-title">CMU Inventory Checker</h1>
+      <section class="card" id="searchCard">
+        <h2 class="subtitle">Search Items</h2>
+        <p class="muted small">Type to find products; results show which store has them (ENTROPY+, Scotty's Market). Enter a budget to see only items within your budget.</p>
+        <div class="row stock-filters-row">
+          <input id="storeSearchInput" class="input" type="text" placeholder="e.g. milk, bread..." />
+          <input id="storeBudgetInput" class="input" type="number" min="0" step="0.01" placeholder="Budget (e.g. 10)" aria-label="Budget in dollars" />
+        </div>
+        <div id="storeSearchResults" class="store-search-results"></div>
+      </section>
+      <p style="text-align: center; margin-top: 8px;">
+        <a href="how-to-use.html" class="howto-link-box" style="display: inline-block; padding: 14px 32px; font-size: 1.60rem; background: #2c3e50; color: #F0EDCC; font-family: 'Open Sans', sans-serif; font-weight: 700; text-decoration: none; border-radius: 6px;">How To Use</a>
+      </p>
+    </div>
+
+    <div class="wrap-bottom">
+      <!-- Stores section: 往下滑 -->
+      <section class="stores-section" id="storesSection">
+        <h2 class="stores-section-title">Stores</h2>
+        <div class="stores-grid">
+          <div class="store-card">
+            <h3 class="store-card-title">ENTROPY+</h3>
+            <div class="store-card-inner">
+              <div class="store-card-image" aria-hidden="true">
+                <img src="images/EntropyWhiteLogo.png" alt="" class="store-card-img" />
+              </div>
+              <p class="store-card-detail"><strong>Location:</strong><br>5000 Forbes Ave, Pittsburgh, PA 15213</p>
+              <p class="store-card-detail"><strong>Open Hours:</strong><br><span id="entropyOpenHours">—</span></p>
+              <a href="entropy_stock.html" class="btn store-card-btn">Check Availability</a>
+            </div>
+          </div>
+          <div class="store-card">
+            <h3 class="store-card-title">Scotty's Market</h3>
+            <div class="store-card-inner">
+              <div class="store-card-image" aria-hidden="true">
+                <img src="images/Scottys-Market.png" alt="" class="store-card-img" />
+              </div>
+              <p class="store-card-detail"><strong>Location:</strong><br><span id="scottysLocation">Forbes Beeler Apartments, Forbes and Beeler, Pittsburgh, PA 15213</span></p>
+              <p class="store-card-detail"><strong>Open Hours:</strong><br><span id="scottysOpenHours">—</span></p>
+              <a href="Scottys_stock.html" class="btn store-card-btn">Check Availability</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-credits">
+      <p class="page-credits-line">Authors: Jin Kim, Xinyao Zhu</p>
+      <p class="page-credits-line">Jin Kim: <a href="mailto:myeongjk@andrew.cmu.edu">myeongjk@andrew.cmu.edu</a> · Xinyao Zhu: <a href="mailto:xinyaoz@andrew.cmu.edu">xinyaoz@andrew.cmu.edu</a></p>
+      </footer>
+    </div>
+  </main>
+
+  <script type="module" src="app.js?v=2"></script>
+</body>
+</html>

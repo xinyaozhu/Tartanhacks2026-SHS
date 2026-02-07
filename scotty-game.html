@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scotty Challenge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">CMU Inventory Checker</div>
+    <nav class="nav">
+      <a href="mainPage.html" class="nav-link">Home</a>
+      <span class="nav-sep">|</span>
+      <a href="recipes.html" class="nav-link">Recipes</a>
+      <span class="nav-sep">|</span>
+      <a href="how-to-use.html" class="nav-link">How To Use</a>
+    </nav>
+  </header>
+
+  <main class="wrap scotty-game-page">
+    <section class="card scotty-game-card">
+      <h1 class="title">Scotty Challenge</h1>
+      <p class="muted">Draw Scotty in one stroke with your mouse or finger. Release to submit. Higher completion = better rank!</p>
+      <div class="scotty-game-area">
+        <div class="scotty-game-reference">
+          <p class="scotty-game-reference-label">Trace this:</p>
+          <img id="scottyGameRef" src="images/tartanHacks_logo-01.png" alt="Scotty" class="scotty-game-ref-img" />
+        </div>
+        <div class="scotty-game-canvas-wrap">
+          <canvas id="scottyGameCanvas" width="256" height="256" tabindex="0" draggable="false"></canvas>
+        </div>
+        <div class="scotty-game-controls">
+          <button type="button" class="btn" id="scottyGameResetBtn">Play Again</button>
+          <p class="scotty-game-result muted" id="scottyGameResult"></p>
+        </div>
+      </div>
+      <div class="scotty-game-leaderboard">
+        <h3 class="scotty-leaderboard-title">Leaderboard</h3>
+        <ul id="scottyLeaderboardList" class="scotty-leaderboard-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="scotty-game.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request an Item – Inventory Checker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="btn btn-secondary" id="topSignOutBtn">
+      Sign out
+    </button>
+
+    <nav class="nav">
+      <a href="mainPage.html" class="nav-link">Home</a>
+      <span class="nav-sep">|</span>
+      <a href="recipes.html" class="nav-link">Recipes</a>
+      <span class="nav-sep">|</span>
+      <a href="how-to-use.html" class="nav-link">How To Use</a>
+      <span class="nav-sep">|</span>
+      <a href="request.html" class="nav-link">Request</a>
+      <span class="nav-sep">|</span>
+      <a href="scotty-game.html" class="nav-link">Scotty Challenge</a>
+    </nav>
+  </header>
+
+  <main class="wrap wrap--request">
+    <h1 class="page-title">Request an Item</h1>
+    <p class="muted request-description">
+      Have something you want ENTROPY+ or Scotty's Market to stock? Submit your request below.
+    </p>
+
+    <section class="card card--request" id="requestCard">
+      <h2 class="subtitle">Item request form</h2>
+      <form id="requestForm" class="request-form">
+        <div class="row">
+          <label for="itemName" class="request-label">Item name <span class="required">*</span></label>
+          <input
+            id="itemName"
+            class="input"
+            type="text"
+            placeholder="e.g. Lactose-free milk, Gluten-free bread..."
+            required
+            maxlength="200"
+          />
+        </div>
+        <div class="row">
+          <label for="preferredStore" class="request-label">Preferred store</label>
+          <select id="preferredStore" class="input">
+            <option value="">Either / No preference</option>
+            <option value="ENTROPY+">ENTROPY+</option>
+            <option value="Scotty's Market">Scotty's Market</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="notes" class="request-label">Additional notes (optional)</label>
+          <textarea
+            id="notes"
+            class="input request-textarea"
+            rows="2"
+            placeholder="e.g. Brand preference, dietary needs..."
+            maxlength="500"
+          ></textarea>
+        </div>
+        <div class="row buttons">
+          <button type="submit" class="btn" id="submitBtn">Submit request</button>
+        </div>
+      </form>
+      <p class="muted" id="requestMsg"></p>
+
+      <h2 class="subtitle request-stats-title">Request statistics</h2>
+      <div class="request-stats-wrap">
+        <table class="request-stats-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Number of Requests</th>
+            </tr>
+          </thead>
+          <tbody id="requestStatsBody">
+            <tr><td colspan="2" class="muted">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="request.js"></script>
+</body>
+</html>

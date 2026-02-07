@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin – Manage Store Lists</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Admin – Store Lists</div>
+    <nav class="nav">
+      <a href="mainPage.html" class="nav-link">← Back to Main</a>
+      <span class="nav-sep">|</span>
+      <button class="btn btn-secondary" id="adminSignOutBtn">Sign out</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1 class="page-title">Manage store product lists</h1>
+    <p class="muted">Upload a list (one product per line or CSV) or edit below. Customers cannot see this page.</p>
+
+    <section class="card hidden" id="adminCard">
+      <p class="muted" id="adminMsg"></p>
+
+      <div class="store-block admin-setup-block">
+        <h3 class="store-name">Admin 设置</h3>
+        <p class="muted">在 Firestore 中创建集合 <code>admins</code>，添加文档，文档 ID 填下面你的 UID，即可成为管理员（可删除 item requests）。</p>
+        <p class="admin-uid-line"><strong>你的 UID：</strong><code id="adminCurrentUid">-</code> <button type="button" class="btn btn-secondary btn-small" id="adminCopyUidBtn">复制 UID</button></p>
+      </div>
+
+      <div class="store-block">
+        <h3 class="store-name">ENTROPY+</h3>
+        ...
+        <ul id="entropyList" class="list store-list"></ul>
+        <button type="button" class="btn" id="entropySaveBtn">Save ENTROPY+ list</button>
+      </div>
+
+      <div class="store-block">
+        <h3 class="store-name">Scotty's Market</h3>
+        ...
+        <ul id="scottysList" class="list store-list"></ul>
+        <button type="button" class="btn" id="scottysSaveBtn">Save Scotty's list</button>
+      </div>
+
+      <div class="store-block request-admin-block">
+        <h3 class="store-name">Item requests</h3>
+        <p class="muted">Only admin can delete. Users can only add requests on the Request page.</p>
+        <div class="request-admin-wrap">
+          <table class="request-stats-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Store</th>
+                <th>Time</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="adminRequestListBody">
+              <tr><td colspan="4" class="muted">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="adminLoginPrompt">
+      <h2 class="title">Sign in required</h2>
+      <p class="muted">You must be signed in to manage store lists and set up admin.</p>
+      <p><a href="index.html" class="btn">Sign in</a> <a href="mainPage.html" class="btn btn-secondary">Go to main page</a></p>
+    </section>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

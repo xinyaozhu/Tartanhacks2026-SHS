@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="btn btn-secondary" id="recipeSignOutBtn">Sign out</button>
+  </div>
+  <nav class="nav">
+    <a href="mainPage.html" class="nav-link">CMU Inventory Checker</a>
+    <span class="nav-sep">|</span>
+    <a href="how-to-use.html" class="nav-link">How to use</a>
+    <span class="nav-sep">|</span>
+    <a href="request.html" class="nav-link">Request</a>
+    <span class="nav-sep">|</span>
+    <a href="scotty-game.html" class="nav-link">Scotty Challenge</a>
+  </nav>
+</header>
+
+<main class="wrap wrap--recipes">
+  <div class="recipe-logo-wrap">
+    <img src="images/tartanHacks_logo-01.png" alt="TartanHacks logo" class="recipe-logo" />
+  </div>
+  <section class="card card--recipes">
+    <div class="recipe-header-top">
+      <h1 class="title">Recipes</h1>
+      <a href="recipes-dietary.html" class="recipe-dietary-top-link" id="recipeDietaryTopLink">Dietary restrictions</a>
+    </div>
+    <div class="recipe-header">
+      <div class="input-area">
+        <input
+          id="recipeSearch"
+          class="search"
+          type="text"
+          placeholder="What are you trying to make?"
+        />
+      </div>
+      <label class="recipe-healthy">
+        <input type="checkbox" id="recipeHealthy" class="recipe-healthy-input" />
+        <span class="recipe-healthy-label">Healthy Version</span>
+      </label>
+
+      <div class="recipe-filters">
+        <div class="recipe-difficulty-row">
+          <p class="recipe-filter-label">Difficulty <span class="recipe-required-hint">(required)</span></p>
+          <div class="recipe-difficulty-btns" role="group" aria-label="Difficulty level">
+            <button type="button" class="recipe-difficulty-btn active" data-difficulty="all">All</button>
+            <button type="button" class="recipe-difficulty-btn" data-difficulty="easy">Easy</button>
+            <button type="button" class="recipe-difficulty-btn" data-difficulty="medium">Medium</button>
+            <button type="button" class="recipe-difficulty-btn" data-difficulty="hard">Hard</button>
+          </div>
+        </div>
+        <div class="recipe-dietary-link-wrap">
+          <button type="button" class="btn store-card-btn" id="recipeSubmitMainBtn">Submit</button>
+        </div>
+      </div>
+    </div>
+    <div id="recipeList" class="recipe-list"></div>
+  </section>
+</main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js";
+  import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js";
+  import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyD-P8bDw7mLE5X8Id3wTim-snWHF47hrPk",
+    authDomain: "tartanhacks-5c189.firebaseapp.com",
+    projectId: "tartanhacks-5c189",
+    storageBucket: "tartanhacks-5c189.firebasestorage.app",
+    messagingSenderId: "122423088485",
+    appId: "1:122423088485:web:d5de857b58d995dafa7d8c",
+    measurementId: "G-JT5DQ6NVXP"
+  };
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  function syncDietaryFromFirestoreToSessionStorage() {
+    const user = auth.currentUser;
+    if (!user) return Promise.resolve();
+    return getDoc(doc(db, "users", user.uid))
+      .then((snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        const dietary = data && data.dietary;
+        if (!dietary || typeof dietary !== "object") return;
+        try {
+          sessionStorage.setItem("recipeDietaryNone", dietary.none !== false ? "true" : "false");
+          sessionStorage.setItem("recipeDietaryAllergies", (dietary.allergies && dietary.allergies.join(",")) || "");
+          sessionStorage.setItem("recipeDietaryIntolerances", (dietary.intolerances && dietary.intolerances.join(",")) || "");
+          sessionStorage.setItem("recipeDietaryDiet", dietary.diet || "");
+        } catch (e) {}
+      })
+      .catch((e) => console.warn("Load dietary for recipes failed:", e));
+  }
+
+  window.__recipeDietarySyncPromise = syncDietaryFromFirestoreToSessionStorage();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {});
+  }
+
+  const signOutBtn = document.getElementById("recipeSignOutBtn");
+  if (signOutBtn) {
+    signOutBtn.addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+        window.location.href = "index.html";
+      } catch (e) {
+        console.warn("Sign out error:", e);
+      }
+    });
+  }
+  const dietaryTopLink = document.getElementById("recipeDietaryTopLink");
+  if (dietaryTopLink) {
+    dietaryTopLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      const searchInput = document.getElementById("recipeSearch");
+      const healthyCheckbox = document.getElementById("recipeHealthy");
+      try {
+        sessionStorage.setItem("recipeSearchQuery", (searchInput && searchInput.value) || "");
+        sessionStorage.setItem("recipeHealthy", healthyCheckbox && healthyCheckbox.checked ? "true" : "false");
+        const activeDiff = document.querySelector(".recipe-difficulty-btn.active");
+        sessionStorage.setItem("recipeDifficulty", (activeDiff && activeDiff.getAttribute("data-difficulty")) || "all");
+      } catch (err) {}
+      window.location.href = this.getAttribute("href");
+    });
+  }
+</script>
+<script>
+  (function restoreDifficultyFromStorage() {
+    try {
+      var d = sessionStorage.getItem('recipeDifficulty') || 'all';
+      document.querySelectorAll('.recipe-difficulty-btn').forEach(function (btn) {
+        if ((btn.getAttribute('data-difficulty') || '') === d) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    } catch (e) {}
+  })();
+</script>
+<script src="recipes.js"></script>
+</body>
+</html>

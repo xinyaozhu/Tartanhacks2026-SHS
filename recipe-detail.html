@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn btn-secondary" id="recipeSignOutBtn">Sign out</button>
+    </div>
+    <nav class="nav">
+      <a href="mainPage.html" class="nav-link">CMU Inventory Checker</a>
+      <span class="nav-sep">|</span>
+      <a href="recipes.html" class="nav-link">Recipes</a>
+      <span class="nav-sep">|</span>
+      <a href="how-to-use.html" class="nav-link">How to use</a>
+      <span class="nav-sep">|</span>
+      <a href="request.html" class="nav-link">Request</a>
+    </nav>
+  </header>
+
+  <main class="wrap recipe-detail-wrap">
+    <section class="card card--recipe-detail">
+      <h1 class="recipe-detail-title" id="recipeDetailTitle">Recipe</h1>
+
+      <div class="recipe-detail-grid">
+        <div class="recipe-detail-ingredients">
+          <h2 class="recipe-detail-subtitle">Raw materials</h2>
+          <ul class="recipe-detail-ingredient-list" id="recipeIngredientList"></ul>
+          <p class="recipe-detail-total-price muted" id="recipeTotalPrice" style="display:none;"></p>
+        </div>
+        <div class="recipe-detail-steps">
+          <h2 class="recipe-detail-subtitle">Step by step</h2>
+          <ol class="recipe-detail-step-list" id="recipeStepList"></ol>
+        </div>
+      </div>
+
+      <div class="recipe-detail-similar" id="recipeSimilarSection" style="display:none;">
+        <h2 class="recipe-detail-subtitle">Similar recipes you can make (all ingredients at ENTROPY+ / Scotty's Market)</h2>
+        <div class="recipe-detail-similar-list" id="recipeSimilarList"></div>
+      </div>
+      <div class="recipe-detail-no-similar muted" id="recipeNoSimilarMsg" style="display:none;"></div>
+      <div class="recipe-detail-google-similar" id="recipeGoogleSimilar" style="display:none;">
+        <h2 class="recipe-detail-subtitle">Similar Recipe</h2>
+        <p class="muted recipe-detail-google-loading" id="recipeGoogleSimilarLoading">Finding a similar recipe…</p>
+        <div class="recipe-detail-google-content" id="recipeGoogleSimilarContent" style="display:none;">
+          <p class="recipe-detail-google-title" id="recipeGoogleSimilarTitle"></p>
+          <div class="recipe-detail-grid recipe-detail-google-grid">
+            <div class="recipe-detail-ingredients">
+              <p class="recipe-filter-label">Raw materials</p>
+              <ul class="recipe-detail-ingredient-list" id="recipeGoogleIngredientList"></ul>
+              <p class="recipe-detail-total-price muted" id="recipeGoogleTotalPrice" style="display:none;"></p>
+            </div>
+            <div class="recipe-detail-steps">
+              <p class="recipe-filter-label">Step by step</p>
+              <ol class="recipe-detail-step-list" id="recipeGoogleStepList"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="recipe-detail.js"></script>
+</body>
+</html>

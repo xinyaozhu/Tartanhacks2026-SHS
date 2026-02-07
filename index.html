@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMU Inventory Checker - Sign in</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">CMU Inventory Checker</div>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Sign in</a>
+      <span class="nav-sep">|</span>
+      <a href="mainPage.html" class="nav-link">Home</a>
+      <span class="nav-sep">|</span>
+      <a href="recipes.html" class="nav-link">Recipes</a>
+      <span class="nav-sep">|</span>
+      <a href="scotty-game.html" class="nav-link">Scotty Challenge</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="card" id="authCard">
+      <h1 class="title">Create account / Sign in</h1>
+      <div class="row">
+        <input id="email" class="input" type="email" placeholder="Email" />
+        <input id="password" class="input" type="password" placeholder="Password" />
+      </div>
+      <div class="row buttons">
+        <button class="btn" id="signUpBtn" type="button">Create account</button>
+        <button class="btn btn-secondary" id="signInBtn" type="button">Sign in</button>
+      </div>
+      <p class="muted" id="authMsg"></p>
+      <p class="muted file-warning" id="fileProtocolWarning" style="display:none; margin-top:12px; color:#c00; font-weight:600;"></p>
+    </section>
+
+    <section class="card hidden" id="appCard">
+      <button id="signOutBtn">Sign out</button>
+      <p id="userLine"></p>
+      <input id="itemsInput" placeholder="eggs, bread, milk" />
+      <button id="saveBtn">Save</button>
+      <ul id="itemsList"></ul>
+      <p id="appMsg"></p>
+    </section>
+  </main>
+
+  <script type="module" src="account.js"></script>
+  <script>
+    (function() {
+      if (window.location.protocol === 'file:') {
+        var w = document.getElementById('fileProtocolWarning');
+        if (w) {
+          w.textContent = '请用本地服务器打开此页，否则按钮无法使用。在终端运行：python3 -m http.server 8000，然后访问 http://localhost:8000';
+          w.style.display = 'block';
+        }
+        var su = document.getElementById('signUpBtn'), si = document.getElementById('signInBtn');
+        if (su) su.disabled = true;
+        if (si) si.disabled = true;
+      }
+    })();
+  </script>
+</body>
+</html>
